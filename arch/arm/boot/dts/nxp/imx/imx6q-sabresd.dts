@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: GPL-2.0+
+//
+// Copyright 2012 Freescale Semiconductor, Inc.
+// Copyright 2011 Linaro Ltd.
+
+/dts-v1/;
+
+#include "imx6q.dtsi"
+#include "imx6qdl-sabresd.dtsi"
+
+/ {
+	model = "Freescale i.MX6 Quad SABRE Smart Device Board";
+	compatible = "fsl,imx6q-sabresd", "fsl,imx6q";
+};
+
+&battery {
+	offset-charger = <1900>;
+	offset-discharger = <1694>;
+	offset-usb-charger = <1685>;
+	status = "disabled";
+};
+
+&ldb {
+	lvds-channel@0 {
+		crtc = "ipu2-di0";
+	};
+
+	lvds-channel@1 {
+		crtc = "ipu2-di1";
+	};
+};
+
+&mxcfb1 {
+	status = "okay";
+};
+
+&mxcfb2 {
+	status = "okay";
+};
+
+&mxcfb3 {
+	status = "okay";
+};
+
+&mxcfb4 {
+	status = "okay";
+};
+
+&sata {
+	irq_wifi = <&gpio1 27 GPIO_ACTIVE_HIGH>;
+	// led_1_g = <&gpio4 5 GPIO_ACTIVE_HIGH>;
+	led_2_g = <&gpio1 7 GPIO_ACTIVE_HIGH>;
+	led_2_r = <&gpio1 8 GPIO_ACTIVE_HIGH>;
+	power_bt = <&gpio1 2 GPIO_ACTIVE_HIGH>;
+	power_wifi = <&gpio1 4 GPIO_ACTIVE_HIGH>;
+	hub_reset = <&gpio3 16 GPIO_ACTIVE_HIGH>;
+	status = "okay";
+};
+
+&ipu1_csi1_from_mipi_vc1 {
+	clock-lanes = <0>;
+	data-lanes = <1 2>;
+};
+
+&i2c3 {
+	status = "disabled";
+};
+// &fec {
+
+// 	clock-names = "ipg", "ahb", "ptp";
+// 	clocks = <0x02 0x75 0x02 0x75 0x02 0xbe>;
+// 	compatible = "fsl,imx6q-fec";
+// 	pinctrl-0 = <&pinctrl_enet>;
+// 	pinctrl-names = "default";
+// 	phy-mode = "rgmii-id";
+// 	phy-handle = <&phy>;
+// 	fsl,magic-packet;
+// 	status = "okay";
+// 	reg = <0x2188000 0x4000>;
+// 	interrupts = <0x00 0x76 0x04 0x00 0x77 0x04>;
+
+// };
+// &sdma {
+//     status = "okay";
+// };
+
+&gpc {
+	interrupts = <0x00 0x59 0x04 0x00 0x5a 0x04>;
+	fsl,wdog-reset = <1>;
+	fsl,cpu_pdnscr_iso = <0x01>;
+	fsl,cpu_pdnscr_iso2sw = <0x01>;
+	fsl,cpu_pupscr_sw = <0x0f>;
+	fsl,cpu_pupscr_sw2iso = <0x0f>;
+	clock-names = "gpu3d_core", "gpu3d_shader", "gpu2d_core", "gpu2d_axi", "openvg_axi", "vpu_axi", "ipg";
+};
